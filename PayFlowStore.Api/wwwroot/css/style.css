@@ -1,0 +1,642 @@
+﻿
+/* =========================================
+   PAYFLOW STORE — DARK EDITION
+   Identidade visual: Preto e Branco
+========================================= */
+
+:root {
+    --primary: #ffffff;
+    --primary-hover: #d9d9d9;
+    --background: #0b0b0b;
+    --surface: #1b1b1b;
+    --surface-hover: #252525;
+    --text: #ffffff;
+    --muted: #b5b5b5;
+    --border: #363636;
+    --success: #86efac;
+    --error: #fca5a5;
+}
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.header {
+    background: #101010;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.logo-icon {
+    background: #ffffff;
+    color: #000000;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.logo strong {
+    font-weight: 800;
+}
+
+.environment-label {
+    background: transparent;
+    color: #dddddd;
+    border: 1px solid #555555;
+    border-radius: 20px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   APRESENTAÇÃO DA LOJA
+========================================= */
+
+.hero {
+    position: relative;
+    padding: 75px 0 60px 24px;
+    max-width: 780px;
+    border-left: 3px solid #ffffff;
+    margin-top: 50px;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    color: #b5b5b5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.demo-note {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 14px;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #cecece;
+    font-size: 12px;
+}
+
+/* =========================================
+   CATÁLOGO
+========================================= */
+
+.catalog {
+    padding-bottom: 100px;
+}
+
+.section-header {
+    margin-bottom: 30px;
+}
+
+    .section-header h2 {
+        font-size: 28px;
+        font-weight: 750;
+        margin-bottom: 8px;
+        letter-spacing: -0.7px;
+    }
+
+    .section-header p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+/* =========================================
+   GRID DE PRODUTOS
+========================================= */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+/* =========================================
+   CARDS DOS PRODUTOS
+========================================= */
+
+.product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        border-color: #777777;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    }
+
+.product-image {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #292929;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    font-size: 48px;
+    margin-bottom: 22px;
+    filter: grayscale(1);
+}
+
+.product-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.product-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 44px;
+}
+
+.product-price {
+    font-size: 27px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 22px 0;
+    letter-spacing: -0.5px;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.btn-primary {
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #ffffff;
+    border-radius: 9px;
+    padding: 14px 18px;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+    .btn-primary:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+        transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+    .btn-primary:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 3px;
+    }
+
+/* =========================================
+   MENSAGENS E FEEDBACK
+========================================= */
+
+.message {
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+    .message.error {
+        color: var(--error);
+    }
+
+    .message.success {
+        color: var(--success);
+    }
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.footer {
+    background: #101010;
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        margin-top: 30px;
+        margin-bottom: 30px;
+        padding: 40px 0 40px 18px;
+    }
+
+        .hero h1 {
+            letter-spacing: -0.8px;
+        }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card {
+        padding: 20px;
+    }
+}
+
+/* Acessibilidade: reduzir animações, se solicitado */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   CHECKOUT — PAYFLOW STORE
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.checkout-page {
+    padding-top: 45px;
+    padding-bottom: 90px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #cccccc;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+    .back-link:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+.checkout-heading {
+    margin: 45px 0 35px;
+}
+
+    .checkout-heading h1 {
+        font-size: clamp(32px, 5vw, 44px);
+        margin: 12px 0;
+        letter-spacing: -1px;
+    }
+
+    .checkout-heading p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.checkout-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+    .checkout-card h2 {
+        font-size: 21px;
+        margin: 0 0 28px;
+    }
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .form-group input {
+        display: block;
+        width: 100%;
+        padding: 14px 15px;
+        background: #292929;
+        border: 1px solid #444444;
+        border-radius: 9px;
+        color: #ffffff;
+        font-size: 15px;
+        outline: none;
+    }
+
+        .form-group input::placeholder {
+            color: #999999;
+        }
+
+        .form-group input:focus {
+            border-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.12);
+        }
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.checkout-notice {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.checkout-summary h3 {
+    font-size: 19px;
+    margin: 18px 0 8px;
+}
+
+.checkout-summary p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.summary-product-image {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #292929;
+    border: 1px solid #363636;
+    border-radius: 12px;
+    font-size: 48px;
+    filter: grayscale(1);
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 23px 0;
+    font-size: 14px;
+}
+
+    .summary-line span {
+        color: var(--muted);
+    }
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    margin-top: 25px;
+}
+
+    .summary-total strong {
+        font-size: 26px;
+    }
+
+.order-success {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 45px 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.success-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 24px;
+    background: #ffffff;
+    color: #111111;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.order-success p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.order-success strong {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-card {
+        padding: 23px;
+    }
+
+    .checkout-heading {
+        margin: 35px 0 25px;
+    }
+}
+
+/* Campos bloqueados após confirmar o pedido */
+
+.form-group input[readonly] {
+    background: #222222;
+    border-color: #383838;
+    color: #dddddd;
+    cursor: default;
+}
+
+.payment-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    margin: 25px 0 20px;
+}
+
+
+/* =========================================
+   PAGAMENTO — PAYFLOW STORE
+========================================= */
+
+.payment-page {
+    padding-top: 45px;
+    padding-bottom: 90px;
+}
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.payment-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.payment-status-area {
+    margin: 28px 0;
+    padding: 20px;
+    background: #292929;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    .payment-status-area span {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+.payment-status {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+    .payment-status.pending {
+        color: #ffffff;
+    }
+
+    .payment-status.approved {
+        color: #86efac;
+    }
+
+    .payment-status.declined {
+        color: #fca5a5;
+    }
+
+.payment-data {
+    margin: 24px 0;
+}
+
+    .payment-data label {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .payment-data p {
+        background: #292929;
+        border: 1px solid #404040;
+        border-radius: 9px;
+        padding: 14px;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        user-select: text;
+    }
+
+#paymentMessage {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+}

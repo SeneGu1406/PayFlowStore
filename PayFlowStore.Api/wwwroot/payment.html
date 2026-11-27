@@ -1,0 +1,158 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pagamento | PayFlow Store</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/payment.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">P</span>
+                <span>PayFlow <strong>Store</strong></span>
+            </div>
+
+            <span class="environment-label">
+                Ambiente de demonstração
+            </span>
+        </div>
+    </header>
+
+    <main class="container payment-page">
+
+        <a href="/" class="back-link">
+            ← Voltar ao catálogo
+        </a>
+
+        <div class="checkout-heading">
+            <span class="eyebrow">
+                PAGAMENTO / SANDBOX
+            </span>
+
+            <h1>Quase lá!</h1>
+
+            <p>
+                Confira seu pedido e acompanhe
+                o pagamento de demonstração.
+            </p>
+        </div>
+
+        <div class="payment-layout">
+
+            <!-- Resumo do pedido -->
+            <section class="checkout-card">
+
+                <h2>Resumo do pedido</h2>
+
+                <p id="orderNumber">
+                    Carregando pedido...
+                </p>
+
+                <div class="summary-line">
+                    <span>Produto</span>
+                    <strong id="orderProduct">—</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Quantidade</span>
+                    <strong id="orderQuantity">—</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Status do pedido</span>
+                    <strong id="orderStatus">—</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong id="orderTotal">—</strong>
+                </div>
+
+            </section>
+
+            <!-- Integração com gateway -->
+            <section class="checkout-card">
+
+                <h2>Pagamento</h2>
+
+                <p class="payment-description">
+                    Gateway Juntos Se Faz
+                </p>
+
+                <p class="payment-description">
+                    Método: Pix simulado
+                </p>
+
+                <button id="startPayment"
+                        class="btn-primary"
+                        disabled>
+                    Iniciar pagamento de teste
+                </button>
+
+                <div id="paymentDetails" hidden>
+
+                    <div class="payment-status-area">
+                        <span>Situação da transação</span>
+
+                        <strong id="paymentStatus"
+                                class="payment-status">
+                            —
+                        </strong>
+                    </div>
+
+                    <div class="payment-data">
+                        <label>Identificador da transação</label>
+
+                        <p id="transactionId"></p>
+                    </div>
+
+                    <div class="payment-data">
+                        <label>Código Pix de demonstração</label>
+
+                        <p id="pixCode"></p>
+                    </div>
+
+                    <button id="refreshPayment"
+                            class="btn-primary">
+                        Atualizar status
+                    </button>
+
+                </div>
+
+                <p id="paymentMessage"
+                   class="message"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <p class="checkout-notice">
+                    Ambiente Sandbox.
+                    O código Pix é fictício e não pode
+                    ser utilizado para pagamentos reais.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            PayFlow Store —
+            Projeto demonstrativo Full Stack
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | PayFlow Store</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/checkout.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">P</span>
+                <span>PayFlow <strong>Store</strong></span>
+            </div>
+
+            <span class="environment-label">
+                Ambiente de demonstração
+            </span>
+        </div>
+    </header>
+
+    <main class="container checkout-page">
+
+        <a href="/" class="back-link">
+            ← Voltar ao catálogo
+        </a>
+
+        <div class="checkout-heading">
+            <span class="eyebrow">CHECKOUT</span>
+            <h1>Finalizar pedido.</h1>
+            <p>
+                Preencha seus dados e confira o resumo
+                antes de confirmar.
+            </p>
+        </div>
+
+        <div class="checkout-layout">
+
+            <!-- Formulário do cliente -->
+            <section class="checkout-card">
+
+                <h2>Seus dados</h2>
+
+                <form id="checkoutForm">
+
+                    <div class="form-group">
+                        <label for="customerName">
+                            Nome completo
+                        </label>
+
+                        <input type="text"
+                               id="customerName"
+                               maxlength="120"
+                               autocomplete="name"
+                               placeholder="Digite seu nome"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">
+                            E-mail
+                        </label>
+
+                        <input type="email"
+                               id="customerEmail"
+                               maxlength="254"
+                               autocomplete="email"
+                               placeholder="seuemail@exemplo.com"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">
+                            Quantidade
+                        </label>
+
+                        <input type="number"
+                               id="quantity"
+                               min="1"
+                               max="100"
+                               step="1"
+                               value="1"
+                               required>
+                    </div>
+
+                    <button type="submit"
+                            id="submitOrder"
+                            class="btn-primary"
+                            disabled>
+                        Confirmar pedido
+                    </button>
+
+                    <p class="checkout-notice">
+                        Esta é uma compra simulada.
+                        Nenhum pagamento real será realizado.
+                    </p>
+
+                </form>
+
+                <p id="checkoutMessage"
+                   class="message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </section>
+
+            <!-- Resumo da compra -->
+            <aside class="checkout-card checkout-summary">
+
+                <h2>Resumo do pedido</h2>
+
+                <div class="summary-product-image">
+                    📦
+                </div>
+
+                <h3 id="productName">
+                    Carregando produto...
+                </h3>
+
+                <p id="productDescription"></p>
+
+                <div class="summary-line">
+                    <span>Preço unitário</span>
+                    <strong id="unitPrice">—</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Quantidade</span>
+                    <strong id="summaryQuantity">1</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total estimado</span>
+                    <strong id="totalPrice">—</strong>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- Confirmação exibida após criar o pedido -->
+        <section id="orderSuccess"
+                 class="order-success"
+                 hidden>
+
+            <div class="success-symbol">✓</div>
+
+            <h2>Pedido criado com sucesso!</h2>
+
+            <p id="successDescription"></p>
+
+            <p>
+                Status:
+                <strong>AGUARDANDO PAGAMENTO</strong>
+                <a href="/payment.html"
+                   class="btn-primary payment-link">
+                    Continuar para pagamento →
+                </a>
+            </p>
+
+            <a href="/" class="back-link">
+                Voltar ao catálogo
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            PayFlow Store — Projeto demonstrativo Full Stack
+        </div>
+    </footer>
+
+</body>
+</html>

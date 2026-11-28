@@ -10,6 +10,7 @@ const refreshButton = document.getElementById("refreshPayment");
 
 const paymentDetails = document.getElementById("paymentDetails");
 const paymentStatus = document.getElementById("paymentStatus");
+const internalPaymentId = document.getElementById("internalPaymentId");
 const transactionId = document.getElementById("transactionId");
 const pixCode = document.getElementById("pixCode");
 const messageElement = document.getElementById("paymentMessage");
@@ -91,6 +92,8 @@ function displayPayment(payment) {
 
     paymentDetails.hidden = false;
     startButton.hidden = true;
+
+    internalPaymentId.textContent = payment.id;
 
     transactionId.textContent =
         payment.gatewayTransactionId || "Não informado";

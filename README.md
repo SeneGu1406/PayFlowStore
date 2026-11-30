@@ -1,178 +1,410 @@
+
 # PayFlow Store
 
-**Aplicação Full Stack de e-commerce com integração de pagamentos em ambiente Sandbox.**
+Aplicação Full Stack de e-commerce com integração de pagamentos em ambiente Sandbox.
 
-O PayFlow Store é uma aplicação demonstrativa desenvolvida em C# e ASP.NET Core, com banco de dados SQL Server e interface web responsiva.
+Projeto desenvolvido como parte de um desafio técnico para a vaga de Desenvolvedor Full Stack Júnior.
 
-O projeto foi desenvolvido como parte de um desafio técnico para a posição de Desenvolvedor Full Stack Júnior.
+O sistema permite consultar produtos, realizar pedidos e simular pagamentos, utilizando uma API desenvolvida em ASP.NET Core e um banco de dados SQL Server.
 
-## Objetivo
+**Importante:** Este é um projeto demonstrativo. Nenhuma transação financeira real é realizada.
 
-Demonstrar o desenvolvimento de uma aplicação Full Stack funcional, incluindo integração com API externa, persistência de dados, validações, tratamento de erros e implementação de regras de negócio.
+---
 
-A aplicação simula o processo de compra de produtos e o acompanhamento de pagamentos, sem movimentação financeira real.
+## 1. Tecnologias utilizadas
 
-## Tecnologias utilizadas
-
-**Back-end**
-- C# e .NET 10
+### Back-end
+- C#
+- .NET 10
 - ASP.NET Core Web API
 - Entity Framework Core 10
 - SQL Server LocalDB
 
-**Front-end**
+### Front-end
 - HTML5
 - CSS3
 - JavaScript
 - Fetch API
 
-**Ferramentas**
+### Ferramentas
 - Visual Studio 2026
 - Git e GitHub
 - PowerShell para testes manuais
 
-**Gateway**
-- Juntos Se Faz — Ambiente Staging
+### Gateway de pagamento
+- Juntos Se Faz
+- Ambiente Staging (Sandbox)
+- Pagamentos Pix simulados
 
-## Funcionalidades
+---
 
-- Listagem e consulta de produtos disponíveis.
-- Cadastro de produtos por API.
-- Checkout responsivo com identidade visual preta e branca.
-- Criação de pedidos com validação dos dados.
-- Cálculo do valor total no back-end.
-- Persistência de produtos, pedidos e pagamentos.
-- Integração com gateway externo utilizando autenticação Bearer Token.
-- Criação de pagamentos Pix simulados.
-- Consulta do status das transações.
-- Simulação local de aprovação e recusa de pagamentos.
-- Atualização dos status de pedidos e pagamentos.
+## 2. Funcionalidades
 
-## Arquitetura
+O PayFlow Store possui as seguintes funcionalidades:
 
-O back-end está organizado em camadas:
+- Listagem de produtos disponíveis.
+- Cadastro e consulta de produtos por API.
+- Interface responsiva com tema preto e branco.
+- Checkout com nome, e-mail, produto e quantidade.
+- Criação e armazenamento de pedidos.
+- Validação de dados recebidos pela API.
+- Cálculo do valor total do pedido no servidor.
+- Integração com gateway externo de pagamentos.
+- Criação de transações Pix simuladas.
+- Armazenamento de pagamentos no SQL Server.
+- Consulta do status dos pagamentos.
+- Exibição do identificador interno e externo da transação.
+- Simulação de aprovação e recusa de pagamentos.
+- Atualização do status do pedido conforme o pagamento.
 
-- **Controllers:** recebem as requisições HTTP e retornam respostas.
-- **Models:** representam as entidades utilizadas pela aplicação.
+---
+
+## 3. Organização do projeto
+
+O back-end foi organizado em pastas com responsabilidades específicas:
+
+- **Controllers:** recebem e processam as requisições HTTP.
+- **Models:** representam as entidades do sistema.
 - **DTOs:** definem os dados de entrada e saída da API.
-- **Services:** concentram a comunicação com o gateway externo.
-- **Data:** contém o DbContext responsável pela persistência com Entity Framework Core.
-- **wwwroot:** contém os arquivos estáticos do front-end.
+- **Services:** realizam a comunicação com serviços externos.
+- **Data:** contém o contexto de acesso ao banco de dados.
+- **Migrations:** armazenam as alterações da estrutura do banco.
+- **wwwroot:** contém a interface web em HTML, CSS e JavaScript.
 
-O banco de dados possui três entidades principais: Products, Orders e Payments.
+O banco de dados possui três entidades principais:
 
-## Como executar localmente
+- **Products:** produtos cadastrados.
+- **Orders:** pedidos realizados.
+- **Payments:** pagamentos associados aos pedidos.
 
-### Pré-requisitos
+O projeto utiliza Entity Framework Core para realizar a persistência dos dados.
 
-- .NET 10 SDK
-- Visual Studio 2026 ou ambiente compatível
-- SQL Server LocalDB
-- Acesso ao ambiente Staging do Juntos Se Faz
+---
 
-### Configuração
+## 4. Pré-requisitos
 
-1. Clone o repositório e abra a solução no Visual Studio.
-2. Restaure os pacotes NuGet.
-3. Configure uma instância SQL Server LocalDB.
-4. Configure a connection string `DefaultConnection`, apontando para o banco `PayFlowStore`.
-5. Configure o token do gateway utilizando os Segredos do Usuário do ASP.NET Core.
-6. Abra o Console do Gerenciador de Pacotes NuGet e execute `Update-Database` para aplicar as migrações.
-7. Execute o projeto utilizando o perfil HTTPS do Visual Studio.
+Para executar a aplicação localmente, é necessário ter:
 
-Com a aplicação iniciada, acesse o endereço HTTPS local informado pelo Visual Studio.
+- .NET 10 SDK.
+- Visual Studio 2026 ou ambiente compatível com .NET 10.
+- SQL Server LocalDB.
+- Acesso ao ambiente Staging do gateway Juntos Se Faz.
 
-### Configuração das credenciais
+A aplicação foi desenvolvida e testada no Windows.
 
-O token do gateway deve ser configurado utilizando a chave:
+---
 
-`JuntosSeFaz:Token`
+## 5. Como executar o projeto
 
-O projeto utiliza User Secrets para manter o token fora do código-fonte durante o desenvolvimento local.
+### 5.1. Clonar o repositório
 
-Também é possível utilizar a variável de ambiente `JuntosSeFaz__Token`.
+Execute o seguinte comando no terminal:
 
-O arquivo `.env.example` documenta as configurações necessárias, mas o ASP.NET Core não carrega arquivos `.env` automaticamente.
+```bash
+git clone https://github.com/SeneGu1406/PayFlowStore.git
+```
 
-**Nunca publique credenciais reais no repositório.**
+Depois, abra a solução do projeto no Visual Studio.
 
-## Integração com o gateway
+### 5.2. Configurar o banco de dados
 
-O gateway selecionado foi o **Juntos Se Faz**, utilizando exclusivamente o ambiente Staging.
+A aplicação utiliza SQL Server LocalDB.
 
-Fluxo implementado:
+A connection string deve ser configurada utilizando a chave `DefaultConnection`.
 
-1. O cliente seleciona um produto e cria um pedido.
-2. O back-end consulta o preço armazenado no SQL Server e calcula o total.
-3. O usuário inicia um pagamento de teste.
-4. O serviço de integração envia uma requisição autenticada ao gateway.
-5. O gateway retorna o identificador e o status da transação simulada.
-6. A aplicação armazena as informações no banco de dados.
-7. O usuário pode consultar a situação do pagamento.
+Exemplo:
 
-O ambiente de testes permite simular aprovação e recusa de transações.
+```text
+Server=(localdb)\MSSQLLocalDB;Database=PayFlowStore;Trusted_Connection=True;TrustServerCertificate=True;
+```
 
-Essas operações são disponibilizadas por um endpoint de desenvolvimento local, não pela interface pública da loja.
+No Visual Studio, abra o Console do Gerenciador de Pacotes NuGet:
 
-Como o Staging utilizado é um simulador sem histórico persistente de transações, a aplicação mantém os resultados dos testes em seu próprio banco de dados.
+**Ferramentas > Gerenciador de Pacotes NuGet > Console do Gerenciador de Pacotes**
 
-**Nenhum pagamento real é realizado.**
+Execute:
 
-## Testes realizados
+```powershell
+Update-Database
+```
 
-Foram executados testes manuais envolvendo:
+Esse comando aplica as migrações do Entity Framework Core e cria a estrutura necessária no banco de dados.
 
-- Criação e consulta de produtos.
+### 5.3. Configurar o token do gateway
+
+O token de acesso ao gateway é armazenado utilizando os Segredos do Usuário (User Secrets) do ASP.NET Core.
+
+No Visual Studio:
+
+1. Clique com o botão direito no projeto PayFlowStore.Api.
+2. Selecione "Gerenciar Segredos do Usuário".
+3. Configure o arquivo secrets.json com o seguinte conteúdo:
+
+```json
+{
+  "JuntosSeFaz": {
+    "Token": "SEU_TOKEN_SANDBOX_AQUI"
+  }
+}
+```
+
+Substitua o valor de exemplo por um token válido do ambiente Staging.
+
+**Nunca adicione tokens reais ao repositório GitHub.**
+
+Também é possível configurar o token por meio da variável de ambiente:
+
+```text
+JuntosSeFaz__Token
+```
+
+O arquivo `.env.example` contém exemplos das configurações utilizadas no projeto.
+
+Observação: o ASP.NET Core não carrega arquivos `.env` automaticamente. As configurações devem ser fornecidas por mecanismos compatíveis com o .NET, como User Secrets, variáveis de ambiente ou arquivos de configuração.
+
+### 5.4. Executar a aplicação
+
+Após configurar o banco de dados e as credenciais:
+
+1. Abra o projeto no Visual Studio.
+2. Restaure os pacotes NuGet, se necessário.
+3. Selecione o perfil HTTPS.
+4. Execute a aplicação pressionando F5.
+
+No ambiente utilizado durante o desenvolvimento, o endereço foi:
+
+```text
+https://localhost:7179
+```
+
+A porta poderá variar conforme a configuração local.
+
+---
+
+## 6. Cadastrando o primeiro produto
+
+Após criar o banco de dados, o catálogo poderá estar vazio.
+
+Para realizar os primeiros testes, é necessário cadastrar um produto.
+
+Com a aplicação executando, abra o PowerShell e utilize:
+
+```powershell
+$produto = @{
+    name = "Mouse Sem Fio"
+    description = "Produto demonstrativo"
+    price = 59.90
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+    -Uri "https://localhost:7179/api/products" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $produto
+```
+
+Se o cadastro for realizado com sucesso, abra a página inicial da aplicação.
+
+O produto deverá aparecer no catálogo.
+
+A partir dele, será possível testar o checkout e a criação de pagamentos simulados.
+
+---
+
+## 7. Fluxo de funcionamento
+
+O fluxo principal da aplicação funciona da seguinte maneira:
+
+1. O usuário acessa o catálogo de produtos.
+2. Seleciona um produto.
+3. Informa nome, e-mail e quantidade no checkout.
+4. O back-end valida os dados e calcula o valor total.
+5. O pedido é registrado no SQL Server com status PENDING.
+6. O usuário acessa a tela de pagamento.
+7. A API envia uma solicitação ao gateway Juntos Se Faz.
+8. O gateway retorna os dados da transação simulada.
+9. O pagamento é armazenado no banco de dados.
+10. O usuário consegue consultar o status da transação.
+
+O valor do pedido é calculado no servidor a partir do preço cadastrado no banco de dados.
+
+Dessa forma, a aplicação não utiliza um valor enviado diretamente pelo navegador como fonte de verdade.
+
+---
+
+## 8. Endpoints principais
+
+### Produtos
+
+- `GET /api/products` — Lista os produtos.
+- `GET /api/products/{id}` — Consulta um produto.
+- `POST /api/products` — Cadastra um produto.
+
+### Pedidos
+
+- `POST /api/orders` — Cria um pedido.
+- `GET /api/orders/{id}` — Consulta um pedido.
+
+### Pagamentos
+
+- `POST /api/payments` — Cria um pagamento no gateway.
+- `GET /api/payments/{id}` — Consulta um pagamento.
+
+### Simulação de pagamentos
+
+- `POST /api/payments/{id}/simulate` — Simula aprovação ou recusa.
+
+O endpoint de simulação possui restrições para execução apenas no ambiente de desenvolvimento local.
+
+Ele não deve ser utilizado como mecanismo de confirmação de pagamentos reais.
+
+---
+
+## 9. Integração com o Juntos Se Faz
+
+O gateway selecionado foi o Juntos Se Faz, utilizando exclusivamente o ambiente Staging.
+
+A comunicação é realizada pelo back-end, por meio de requisições HTTP autenticadas com Bearer Token.
+
+Na criação de um pagamento, a aplicação envia os dados necessários para a transação e recebe informações como:
+
+- Identificador externo do pagamento.
+- Status da transação.
+- Código Pix simulado.
+- Informações sobre o ambiente de execução.
+
+O código Pix retornado é fictício e não pode ser utilizado para realizar pagamentos reais.
+
+### Simulação de aprovação e recusa
+
+O ambiente de desenvolvimento permite testar dois resultados:
+
+**Aprovação:**
+- Pagamento: APPROVED.
+- Pedido: PAID.
+
+**Recusa:**
+- Pagamento: DECLINED.
+- Pedido: PAYMENT_DECLINED.
+
+Os resultados são persistidos no banco de dados para permitir a consulta posterior.
+
+### Observação sobre a disponibilidade do gateway
+
+Durante os testes finais, o serviço externo Juntos Se Faz apresentou instabilidade, retornando HTTP 500 (Internal Server Error).
+
+O próprio site do fornecedor também apresentou erro de execução durante essa ocorrência.
+
+Antes da instabilidade, a integração havia sido testada com sucesso, incluindo:
+
+- Criação de pagamentos simulados.
+- Recebimento do identificador da transação.
+- Armazenamento dos pagamentos.
+- Simulação de aprovação.
+- Simulação de recusa.
+- Atualização dos pedidos no banco de dados.
+
+A criação de novas transações depende da disponibilidade do serviço externo.
+
+---
+
+## 10. Testes realizados
+
+Durante o desenvolvimento, foram realizados testes manuais envolvendo:
+
+- Cadastro e consulta de produtos.
 - Criação e consulta de pedidos.
-- Validação de quantidades inválidas, com resposta HTTP 400.
+- Validação de quantidades inválidas.
+- Tratamento de requisições com dados incorretos.
 - Criação de pagamentos no Sandbox.
-- Consulta de pagamentos persistidos no SQL Server.
-- Simulação de aprovação e atualização do pedido para PAID.
-- Simulação de recusa e atualização do pedido para PAYMENT_DECLINED.
-- Tentativa de reaprová-los após a finalização, com resposta HTTP 409.
-- Navegação entre catálogo, checkout e tela de pagamento.
+- Consulta dos pagamentos armazenados.
+- Simulação de aprovação.
+- Simulação de recusa.
+- Atualização dos status no SQL Server.
+- Verificação de conflitos em operações já finalizadas.
+- Navegação entre catálogo, checkout e pagamento.
+- Exibição dos identificadores das transações.
+
+Entre os resultados verificados:
+
+- HTTP 400 para entradas inválidas.
+- HTTP 409 para determinadas operações conflitantes.
+- Atualização de pedidos para PAID após aprovação simulada.
+- Atualização de pedidos para PAYMENT_DECLINED após recusa simulada.
 
 Os testes automatizados ainda não foram implementados.
 
-## Segurança e limitações
+---
 
-- O valor de cada pedido é calculado no servidor.
-- Os dados recebidos são validados pelo back-end.
-- As credenciais do gateway são mantidas fora do repositório.
-- Operações de simulação são restritas ao ambiente de desenvolvimento local.
-- A aplicação não armazena dados bancários ou cartões.
-- O Pix apresentado é fictício e não pode ser pago.
+## 11. Segurança e limitações
 
-Esta é uma aplicação demonstrativa, não preparada para processamento financeiro real.
+O projeto foi desenvolvido para fins de demonstração técnica.
 
-A versão atual ainda não possui autenticação e autorização completas nos endpoints de consulta de pedidos e pagamentos. Por esse motivo, o projeto não deve ser disponibilizado publicamente como serviço operacional sem ajustes adicionais de segurança.
+Foram adotados alguns cuidados, como:
 
-## Utilização de inteligência artificial
+- Validação de dados no back-end.
+- Cálculo dos valores de pedidos no servidor.
+- Utilização de User Secrets para credenciais locais.
+- Restrição do endpoint de simulação ao ambiente de desenvolvimento local.
+- Separação da comunicação com o gateway em uma camada de serviço.
 
-**Ferramenta utilizada:** ChatGPT (OpenAI).
+Entretanto, existem limitações importantes:
 
-A inteligência artificial foi utilizada como ferramenta de apoio durante o desenvolvimento, principalmente nas seguintes atividades:
+- A aplicação não possui um sistema completo de autenticação e autorização.
+- Os endpoints de consulta de pedidos e pagamentos ainda precisam de controles de acesso.
+- Não foram implementados testes automatizados.
+- Não há integração com pagamentos reais.
+- Não existe deploy público da aplicação.
+
+**Esta versão não deve ser utilizada em produção ou publicada como serviço financeiro operacional sem melhorias adicionais de segurança.**
+
+A publicação do código-fonte no GitHub não significa que a aplicação esteja hospedada ou disponível para uso público.
+
+---
+
+## 12. Utilização de inteligência artificial
+
+**Ferramenta utilizada:** ChatGPT, da OpenAI.
+
+A inteligência artificial foi utilizada como ferramenta de apoio durante o desenvolvimento do projeto.
+
+As principais aplicações foram:
 
 - Planejamento da arquitetura da aplicação.
-- Explicação de conceitos relacionados a ASP.NET Core, C# e Entity Framework Core.
-- Apoio na elaboração de Controllers, DTOs, Models e Services.
-- Auxílio na implementação da comunicação com o gateway de pagamento.
-- Apoio na construção da interface HTML, CSS e JavaScript.
-- Investigação de erros e revisão de validações.
+- Explicação de conceitos de C#, .NET e ASP.NET Core.
+- Apoio na criação de Controllers, Models, DTOs e Services.
+- Orientação na configuração do Entity Framework Core.
+- Apoio na integração com o gateway de pagamento.
+- Auxílio na implementação do front-end.
+- Sugestões para validações e tratamento de erros.
+- Investigação de problemas encontrados durante os testes.
 - Apoio na organização da documentação técnica.
+- Orientação sobre versionamento utilizando Git e GitHub.
 
-A IA também auxiliou na geração e adaptação de trechos de código utilizados no projeto.
+A ferramenta também auxiliou na elaboração e adaptação de trechos de código.
 
-O código foi integrado e testado no ambiente local, incluindo verificações de persistência de dados, chamadas HTTP, criação de pagamentos, simulações de aprovação e recusa e tratamento de respostas de erro.
+As implementações foram integradas ao projeto e testadas no ambiente local, incluindo verificações de banco de dados, requisições HTTP e simulações de pagamentos.
 
-As respostas da IA foram utilizadas como suporte ao aprendizado e à implementação, não como substitutas da execução e validação da aplicação.
+A IA foi utilizada como suporte técnico e educacional ao longo do desenvolvimento.
 
-## Execução e hospedagem
+---
 
-O projeto foi desenvolvido e testado localmente.
+## 13. Execução e hospedagem
 
-Não há deploy público disponível nesta versão.
+O PayFlow Store foi desenvolvido e testado localmente utilizando Visual Studio e SQL Server LocalDB.
 
-## Observações finais
+O código-fonte está disponível neste repositório.
 
-O PayFlow Store foi desenvolvido com foco em simplicidade, organização de código, integração entre sistemas e experiência do usuário, atendendo aos requisitos principais do desafio técnico Full Stack.
+Não foi realizado deploy público da aplicação.
+
+Para executar o sistema, siga as instruções apresentadas na seção "Como executar o projeto".
+
+---
+
+## 14. Considerações finais
+
+O PayFlow Store foi desenvolvido com o objetivo de demonstrar conhecimentos de desenvolvimento Full Stack, integração com APIs externas, persistência de dados, validações e organização de código.
+
+O projeto reúne uma interface web responsiva, uma API REST desenvolvida em ASP.NET Core, banco de dados SQL Server e integração com um gateway de pagamentos em ambiente de testes.
+
+**Projeto desenvolvido para avaliação técnica.**
